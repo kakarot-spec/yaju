@@ -2,7 +2,7 @@
   <header class="contact-header">
     <span class="eyebrow">GET IN TOUCH</span>
     <h1>CONTACT<span>.</span></h1>
-    <p>Bookings, collaborations, or just a hello — let’s make something meaningful together.</p>
+    <p>Bookings, collaborations, or just a hello — let's make something meaningful together.</p>
   </header>
 
   <div class="contact-grid">
@@ -10,13 +10,13 @@
       <span class="eyebrow">LET'S WORK TOGETHER</span>
       <h2>Let's create<br />something <em>Yajoo.</em></h2>
       <p>
-        Have a project in mind or want to say hello? Send a note and it will open in your email app,
-        ready for you to send.
+        Have a project in mind or want to say hello? Fill out the form and it will open your email
+        app with a pre-filled message, ready for you to send.
       </p>
       <div class="decorative-line"></div>
-      <a class="direct-email" href="mailto:yajuflutistacharya@gmail.com"
-        >yajuflutistacharya&#64;gmail.com <span>↗</span></a
-      >
+      <a class="direct-email" href="mailto:yajuflutistacharya@gmail.com">
+        yajuflutistacharya&#64;gmail.com <span>↗</span>
+      </a>
       <figure class="contact-photo">
         <img
           src="/media/last-call-notext.jpg"
@@ -30,67 +30,112 @@
       <form class="contact-form" (ngSubmit)="sendMessage()" #contactForm="ngForm">
         <div class="form-row">
           <div class="form-group">
-            <label for="contact-name">YOUR NAME</label
-            ><input
+            <label for="contact-name">YOUR NAME <span class="required">*</span></label>
+            <input
               id="contact-name"
               name="name"
               type="text"
               autocomplete="name"
               required
               [(ngModel)]="message.name"
+              #nameField="ngModel"
+              [class.invalid]="nameField.invalid && nameField.touched"
             />
+            @if (nameField.invalid && nameField.touched) {
+              <span class="error-msg">Name is required</span>
+            }
           </div>
           <div class="form-group">
-            <label for="contact-email">EMAIL ADDRESS</label
-            ><input
+            <label for="contact-email">EMAIL ADDRESS <span class="required">*</span></label>
+            <input
               id="contact-email"
               name="email"
               type="email"
               autocomplete="email"
               required
+              email
               [(ngModel)]="message.email"
+              #emailField="ngModel"
+              [class.invalid]="emailField.invalid && emailField.touched"
             />
+            @if (emailField.invalid && emailField.touched) {
+              <span class="error-msg">
+                {{
+                  emailField.errors?.['required']
+                    ? 'Email is required'
+                    : 'Please enter a valid email'
+                }}
+              </span>
+            }
           </div>
         </div>
+
         <div class="form-group">
-          <label for="contact-subject">SUBJECT</label
-          ><input
+          <label for="contact-subject">SUBJECT <span class="required">*</span></label>
+          <input
             id="contact-subject"
             name="subject"
             type="text"
             required
             [(ngModel)]="message.subject"
+            #subjectField="ngModel"
+            [class.invalid]="subjectField.invalid && subjectField.touched"
           />
+          @if (subjectField.invalid && subjectField.touched) {
+            <span class="error-msg">Subject is required</span>
+          }
         </div>
+
         <div class="form-group message-group">
-          <label for="contact-message">YOUR MESSAGE</label
-          ><textarea
+          <label for="contact-message">YOUR MESSAGE <span class="required">*</span></label>
+          <textarea
             id="contact-message"
             name="body"
             rows="7"
             required
             [(ngModel)]="message.body"
+            #bodyField="ngModel"
+            [class.invalid]="bodyField.invalid && bodyField.touched"
           ></textarea>
+          @if (bodyField.invalid && bodyField.touched) {
+            <span class="error-msg">Message is required</span>
+          }
         </div>
-        <button type="submit" class="submit-btn" [disabled]="contactForm.invalid">
-          OPEN EMAIL DRAFT <span>→</span>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="contactForm.invalid || isSubmitting"
+          [attr.aria-label]="isSubmitting ? 'Opening email...' : 'Open email draft'"
+        >
+          {{ isSubmitting ? 'OPENING...' : 'OPEN EMAIL DRAFT' }} <span>→</span>
         </button>
+
         <p class="form-note">
-          This static site opens your device's email app; it does not send or store your message.
+          This opens your device's email app with a pre-filled message. It does not send or store
+          your data.
         </p>
       </form>
     </div>
   </div>
 
   <div class="contact-details">
-    <div><span class="eyebrow">BASED IN</span><strong>Kathmandu, Nepal</strong></div>
-    <div><span class="eyebrow">AVAILABLE FOR</span><strong>Projects worldwide</strong></div>
     <div>
-      <span class="eyebrow">EMAIL</span
-      ><a href="mailto:yajuflutistacharya@gmail.com">yajuflutistacharya&#64;gmail.com ↗</a>
+      <span class="eyebrow">BASED IN</span>
+      <strong>Kathmandu, Nepal</strong>
+    </div>
+    <div>
+      <span class="eyebrow">AVAILABLE FOR</span>
+      <strong>Projects worldwide</strong>
+    </div>
+    <div>
+      <span class="eyebrow">EMAIL</span>
+      <a href="mailto:yajuflutistacharya@gmail.com">yajuflutistacharya&#64;gmail.com ↗</a>
     </div>
   </div>
+
   <div class="contact-bottom">
-    <span>© {{ year }} YAJOO</span><span>THANK YOU FOR STOPPING BY</span>
+    <span>© {{ year }} YAJOO</span>
+    <span>THANK YOU FOR STOPPING BY</span>
   </div>
 </section>

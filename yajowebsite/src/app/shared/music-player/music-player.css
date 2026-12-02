@@ -4,4 +4,32 @@
     .play-button{padding:9px 12px;border:1px solid #d8a96e;background:transparent;color:#d8a96e;font:500 .64rem 'DM Mono',monospace;cursor:pointer}.play-button:hover{background:#d8a96e;color:#11110f}.waiting{color:#77736c;font:400 .57rem 'DM Mono',monospace;letter-spacing:.04em}
     .audio-frame{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
     @media(max-width:600px){.music-dock{right:12px;bottom:12px;left:12px;justify-content:space-between}.waiting{font-size:.5rem}}
-  
+  /* Add these to your existing CSS */
+
+.required {
+  color: #c5a880;
+  margin-left: 2px;
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+  border-bottom: 1px solid #ff6b6b;
+}
+
+.error-msg {
+  display: block;
+  margin-top: 6px;
+  color: #ff6b6b;
+  font: 400 .55rem 'DM Mono', monospace;
+  letter-spacing: .05em;
+}
+
+.submit-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.form-group:focus-within input.invalid,
+.form-group:focus-within textarea.invalid {
+  border-color: #ff6b6b88;
+}

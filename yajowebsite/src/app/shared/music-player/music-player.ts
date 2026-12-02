@@ -1,14 +1,4 @@
-import { Component } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-
-// Add the YouTube video ID here when Yajoo's music link is ready.
-const CONFIGURED_YOUTUBE_VIDEO_ID = '';
-const YOUTUBE_VIDEO_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
-const YOUTUBE_VIDEO_ID = YOUTUBE_VIDEO_ID_PATTERN.test(
-  CONFIGURED_YOUTUBE_VIDEO_ID,
-)
-  ? CONFIGURED_YOUTUBE_VIDEO_ID
-  : '';
+import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 
 @Component({
   standalone: true,
@@ -16,18 +6,47 @@ const YOUTUBE_VIDEO_ID = YOUTUBE_VIDEO_ID_PATTERN.test(
   templateUrl: './music-player.html',
   styleUrl: './music-player.css',
 })
-export class MusicPlayer {
-  constructor(private readonly sanitizer: DomSanitizer) {}
+export class MusicPlayer implements AfterViewInit, OnDestroy {
+  @ViewChild('audioPlayer') audioPlayer!: ElementRef<HTMLAudioElement>;
 
-  protected readonly videoId = YOUTUBE_VIDEO_ID;
+  // Update this path to your actual audio file location
+  protected readonly audioUrl = '/assets/music/yajoo-song.mp3';
   protected isPlaying = false;
-  protected embedUrl: SafeResourceUrl | null = null;
+  private audioElement?: HTMLAudioElement;
+
+  ngAfterViewInit(): void {
+    this.audioElement = this.audioPlayer?.nativeElement;
+
+    if (this.audioElement) {
+      this.audioElement.loop = true; // Enable looping
+
+      this.audioElement.addEventListener('ended', () => {
+        // With loop=true, this won't fire, but keeping for safety
+        this.isPlaying = false;
+      });
+    }
+  }
+
+  ngOnDestroy(): void {
+    // Clean up
+    if (this.audioElement) {
+      this.audioElement.pause();
+      this.audioElement.removeEventListener('ended', () => {});
+    }
+  }
 
   protected togglePlayback(): void {
+    if (!this.audioElement) return;
+
+    if (this.isPlaying) {
+      this.audioElement.pause();
+    } else {
+      this.audioElement.play().catch((error) => {
+        console.error('Audio playback failed:', error);
+        this.isPlaying = false;
+      });
+    }
+
     this.isPlaying = !this.isPlaying;
-    const url = this.isPlaying
-      ? `https://www.youtube-nocookie.com/embed/${this.videoId}?autoplay=1&controls=0&loop=1&playlist=${this.videoId}`
-      : null;
-    this.embedUrl = url ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : null;
   }
 }
